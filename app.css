@@ -43,3 +43,4 @@ mark.cur{background:#ff9d3b}
 .vbody{flex:1;overflow-y:auto;padding:12px 14px 40px;white-space:pre-wrap;font-size:.95rem;max-width:900px;width:100%;margin:0 auto;-webkit-overflow-scrolling:touch}
 footer{max-width:900px;margin:0 auto;padding:10px 14px 40px;color:var(--mut);font-size:.78rem}
 @media (min-width:700px){.brand h1{font-size:1.35rem}}
+.visits{max-width:900px;margin:0 auto;padding:0 14px 30px;color:var(--mut);font-size:.78rem;text-align:center}

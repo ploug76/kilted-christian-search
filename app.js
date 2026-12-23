@@ -220,3 +220,21 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;
 $('#installBtn').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('#installBtn').hidden=true};
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 init().catch(e=>{$('#stats').textContent='Could not load episode list: '+e.message});
+
+// ---------- visitor counter (free Abacus counter; stays hidden if unreachable or blocked) ----------
+(async()=>{
+  const el=$('#visits'); if(!el)return;
+  const base='https://abacus.jasoncameron.dev', ns='ploug76.github.io', key='kilted-christian-search';
+  let seen=false; try{seen=localStorage.getItem('kcs-counted')==='1'}catch(e){}
+  try{
+    const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),8000);
+    const r=await fetch(base+'/'+(seen?'get':'hit')+'/'+ns+'/'+key,{signal:ctl.signal,cache:'no-store'});
+    clearTimeout(tm);
+    if(!r.ok)return;
+    const j=await r.json();
+    if(typeof j.value!=='number')return;
+    if(!seen){try{localStorage.setItem('kcs-counted','1')}catch(e){}}
+    el.textContent='Visitors: '+j.value.toLocaleString();
+    el.hidden=false;
+  }catch(e){}
+})();
